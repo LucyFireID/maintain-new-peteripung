@@ -1,0 +1,233 @@
+---
+export interface PartnershipItem {
+  title: string;
+  partnerName: string;
+  summary?: string;
+  screenshot?: string;
+  partnerLogo?: string;
+  sourceLabel?: string;
+  sourceUrl: string;
+}
+
+interface Props {
+  id: string;
+  heading: string;
+  subtitle: string;
+  items: PartnershipItem[];
+}
+
+const { id, heading, subtitle, items } = Astro.props;
+---
+
+<section
+  aria-labelledby={id}
+  class="relative z-10 w-full px-6 pb-16 pt-4 sm:px-10 sm:pb-20 md:px-14 lg:px-20"
+>
+  <div class="mx-auto w-full max-w-5xl border-t border-[#262626] pt-14 sm:pt-20">
+    <!-- Header & Slider Controls -->
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2
+          id={id}
+          class="text-[clamp(1.75rem,3.4vw,2.375rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[#FAFAFA]"
+        >
+          {heading}
+        </h2>
+        <p class="mt-2 text-sm text-[#A3A3A3]">
+          {subtitle}
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2.5 self-start sm:self-auto" aria-label="Slider controls">
+        <button
+          type="button"
+          data-slider-prev
+          aria-label="Previous partnership card"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
+        >
+          <i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>
+        </button>
+        <button
+          type="button"
+          data-slider-next
+          aria-label="Next partnership card"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
+        >
+          <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Snap Slider Track -->
+    <div data-partnership-slider class="mt-10 sm:mt-12">
+      <ul
+        data-slider-track
+        tabindex="0"
+        aria-label="Partnership projects"
+        class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:gap-6"
+      >
+        {items.map((item) => (
+          <li class="w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-12px)]">
+            <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#242424] bg-[#111111] transition-colors duration-200 hover:border-[#404040]">
+              <!-- Screenshot Frame + Top-Right Partner Logo -->
+              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#202020] bg-[#161616]">
+                {item.screenshot ? (
+                  <img
+                    src={item.screenshot}
+                    alt={`${item.title} screenshot`}
+                    loading="lazy"
+                    class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+                  />
+                ) : (
+                  <div
+                    class="flex h-full w-full flex-col justify-between p-5 select-none"
+                    aria-hidden="true"
+                  >
+                    <div class="flex items-center gap-1.5">
+                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                    </div>
+                    <div class="mx-auto flex w-full max-w-[220px] flex-col items-center gap-2.5">
+                      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[#2E2E2E] text-[#666666]">
+                        <i data-lucide="image" class="h-4 w-4"></i>
+                      </span>
+                      <span class="text-xs font-medium tracking-[0.04em] text-[#666666]">
+                        Screenshot Preview
+                      </span>
+                    </div>
+                    <div class="flex gap-2">
+                      <span class="h-1.5 w-16 rounded-full bg-[#222222]"></span>
+                      <span class="h-1.5 w-10 rounded-full bg-[#1C1C1C]"></span>
+                    </div>
+                  </div>
+                )}
+
+                <!-- Top-Right Partner Logo Badge -->
+                <div class="absolute right-3 top-3 flex items-center justify-center rounded-lg border border-white/10 bg-[#0A0A0A]/85 px-2.5 py-1.5 backdrop-blur-sm">
+                  {item.partnerLogo ? (
+                    <img
+                      src={item.partnerLogo}
+                      alt={`${item.partnerName} logo`}
+                      loading="lazy"
+                      class="h-6 w-auto max-w-[96px] object-contain"
+                    />
+                  ) : (
+                    <span class="text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
+                      {item.partnerName}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <!-- Below Screenshot: Details & Source Link -->
+              <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                <div>
+                  <h3 class="text-base font-medium tracking-[-0.015em] text-[#FAFAFA] sm:text-lg">
+                    {item.title}
+                  </h3>
+                  {item.summary && (
+                    <p class="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+                      {item.summary}
+                    </p>
+                  )}
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-[#1F1F1F] pt-4">
+                  <a
+                    href={item.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View source for ${item.title}`}
+                    class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    <span>{item.sourceLabel ?? 'View source'}</span>
+                    <i
+                      data-lucide="arrow-up-right"
+                      class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
+                      aria-hidden="true"
+                    ></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Minimal Scroll Progress Bar -->
+      <div
+        class="mx-auto mt-6 h-[2px] w-24 overflow-hidden rounded-full bg-[#222222]"
+        aria-hidden="true"
+      >
+        <div
+          data-slider-progress
+          class="h-full rounded-full bg-[#FAFAFA] transition-transform duration-150 ease-out"
+          style="width: 50%; transform: translateX(0%);"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const sliders = document.querySelectorAll('[data-partnership-slider]');
+
+  sliders.forEach((wrapper) => {
+    const section = wrapper.closest('section');
+    const track = wrapper.querySelector('[data-slider-track]') as HTMLElement | null;
+    const prevBtn = section?.querySelector('[data-slider-prev]') as HTMLButtonElement | null;
+    const nextBtn = section?.querySelector('[data-slider-next]') as HTMLButtonElement | null;
+    const progressEl = wrapper.querySelector('[data-slider-progress]') as HTMLElement | null;
+
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const slides = Array.from(track.children) as HTMLElement[];
+
+    const getStep = () => {
+      const first = slides[0];
+      if (!first) return 320;
+      const gap = parseFloat(window.getComputedStyle(track).columnGap || '24') || 24;
+      return first.getBoundingClientRect().width + gap;
+    };
+
+    const syncUI = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const scrollLeft = track.scrollLeft;
+
+      prevBtn.disabled = scrollLeft <= 4;
+      nextBtn.disabled = scrollLeft >= maxScroll - 4;
+
+      if (progressEl) {
+        const visibleRatio = track.scrollWidth > 0 ? track.clientWidth / track.scrollWidth : 1;
+        const thumbPct = Math.min(100, Math.max(20, visibleRatio * 100));
+        const progress = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+        const maxShiftPct = ((100 - thumbPct) / thumbPct) * 100;
+        progressEl.style.width = `${thumbPct}%`;
+        progressEl.style.transform = `translateX(${progress * maxShiftPct}%)`;
+      }
+    };
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: getStep(), behavior: 'smooth' });
+    });
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      }
+    });
+
+    track.addEventListener('scroll', syncUI, { passive: true });
+    window.addEventListener('resize', syncUI, { passive: true });
+    syncUI();
+  });
+</script>

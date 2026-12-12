@@ -1,0 +1,173 @@
+---
+export interface ConnectLink {
+  name: string;
+  href: string;
+  icon: string;
+  external?: boolean;
+}
+
+interface Props {
+  id: string;
+  connectLinks: readonly ConnectLink[];
+  email?: string;
+}
+
+const {
+  id,
+  connectLinks,
+  email = 'user.peteripung@gmail.com',
+} = Astro.props;
+
+const year = new Date().getFullYear();
+
+const portfolioLinks = [
+  { label: 'Home', href: '#hero-section' },
+  { label: 'Experience', href: '#companies-heading' },
+  { label: 'Partnerships', href: '#partnerships-heading' },
+  { label: 'Services', href: '#services-heading' },
+  { label: 'Communities', href: '#communities-heading' },
+  { label: 'Back to top', href: '#hero-section' },
+];
+
+// Brand glyphs not included in Lucide 0.469.0
+const customIconPaths: Record<string, string[]> = {
+  tiktok: ['M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5'],
+  threads: [
+    'M19 12a7 7 0 1 0-3.2 5.9',
+    'M15.5 12a3.5 3.5 0 1 1-3.5-3.5c2 0 3.5 1.3 3.5 3.5v1.3a2 2 0 0 0 3.5 1.3',
+  ],
+};
+---
+
+<section
+  id="closing-hero"
+  aria-labelledby={id}
+  class="relative z-10 flex min-h-dvh w-full flex-col justify-between overflow-hidden px-6 py-12 sm:px-10 md:px-14 lg:px-20"
+>
+  <!-- Engraved Earth Soil Strata Background -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+  >
+    <img
+      src="/art/earth-strata.webp"
+      alt=""
+      loading="lazy"
+      class="h-full w-full object-cover object-bottom opacity-[0.26] mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_90%,rgba(0,0,0,0.55)_100%)]"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-[#0A0A0A]/35 to-transparent"></div>
+  </div>
+
+  <!-- Top Section Divider -->
+  <div class="relative z-10 mx-auto w-full max-w-5xl border-t border-[#262626]"></div>
+
+  <!-- Centered Closing Hero Grid -->
+  <div class="relative z-10 mx-auto my-auto w-full max-w-5xl py-16">
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start md:gap-10 lg:gap-12">
+      <!-- Left Column: Headline, Email & Location -->
+      <div class="md:col-span-6">
+        <h2
+          id={id}
+          class="max-w-md text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.035em] text-[#FAFAFA]"
+        >
+          Looking for talent fluent in Web3 &amp; AI?
+        </h2>
+
+        <div class="mt-8 space-y-3">
+          <a
+            href={`mailto:${email}`}
+            class="group inline-flex items-center gap-3 text-sm font-medium text-[#FAFAFA] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            <i
+              data-lucide="mail"
+              class="h-4 w-4 shrink-0 text-[#A3A3A3] transition-colors duration-200 group-hover:text-white"
+              aria-hidden="true"
+            ></i>
+            <span class="border-b border-[#525252] pb-0.5 transition-colors duration-200 group-hover:border-white">
+              {email}
+            </span>
+          </a>
+
+          <p class="flex items-center gap-3 text-xs text-[#737373]">
+            <i data-lucide="map-pin" class="h-4 w-4 shrink-0" aria-hidden="true"></i>
+            <span>Indonesia &middot; Remote &middot; Worldwide</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Columns: Navigation & Connect -->
+      <div class="grid grid-cols-2 gap-8 sm:gap-12 md:col-span-5 md:col-start-8">
+        <!-- Navigation Anchors -->
+        <nav aria-label="Section navigation">
+          <p class="text-xs font-semibold tracking-[0.02em] text-[#FAFAFA]">
+            Navigation
+          </p>
+          <ul class="mt-5 space-y-3.5">
+            {portfolioLinks.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-sm text-[#A3A3A3] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <!-- Connect Links -->
+        <nav aria-label="Connect links">
+          <p class="text-xs font-semibold tracking-[0.02em] text-[#FAFAFA]">
+            Connect
+          </p>
+          <ul class="mt-5 space-y-3.5">
+            {connectLinks.map((item) => {
+              const paths = customIconPaths[item.icon];
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noopener noreferrer' : undefined}
+                    class="group inline-flex items-center gap-2.5 text-sm text-[#A3A3A3] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                  >
+                    {paths ? (
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-3.5 w-3.5 shrink-0 text-[#737373] transition-colors duration-200 group-hover:text-white"
+                        aria-hidden="true"
+                      >
+                        {paths.map((d) => (
+                          <path d={d} />
+                        ))}
+                      </svg>
+                    ) : (
+                      <i
+                        data-lucide={item.icon}
+                        class="h-3.5 w-3.5 shrink-0 text-[#737373] transition-colors duration-200 group-hover:text-white"
+                        aria-hidden="true"
+                      ></i>
+                    )}
+                    <span>{item.name}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Copyright Anchor -->
+  <div class="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between border-t border-[#1C1C1C] pt-6 text-xs text-[#737373]">
+    <p>&copy; {year} Peter Ipung</p>
+    <p>Web3 and AI Agent Enthusiast</p>
+  </div>
+</section>

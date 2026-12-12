@@ -1,0 +1,129 @@
+---
+export interface NavItem {
+  label: string;
+  href: string;
+  targetId: string;
+}
+
+interface Props {
+  items: readonly NavItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<header class="pointer-events-none fixed inset-x-0 top-4 z-50 px-4 sm:top-6 sm:px-10 md:px-14 lg:px-20">
+  <nav
+    aria-label="Primary navigation"
+    class="pointer-events-auto mx-auto w-fit max-w-full rounded-xl border border-black/10 bg-[#F5F5F5] px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.45)] sm:px-7 sm:py-3.5"
+  >
+    <ul
+      data-nav-list
+      class="no-scrollbar flex touch-pan-x flex-nowrap items-center justify-start gap-2.5 overflow-x-auto sm:gap-7 md:gap-8"
+    >
+      {items.map((item) => (
+        <li class="shrink-0">
+          <a
+            href={item.href}
+            data-nav-link
+            data-nav-target={item.targetId}
+            data-active="false"
+            class="nav-link group relative inline-block whitespace-nowrap py-1 text-[11.5px] font-medium tracking-[-0.01em] text-[#262626] transition-colors duration-200 hover:text-[#0A0A0A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A0A0A] data-[active=true]:text-[#0A0A0A] sm:text-[15px]"
+          >
+            <span>{item.label}</span>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-[#0A0A0A] transition-transform duration-200 ease-out group-hover:scale-x-100 group-data-[active=true]:scale-x-100"
+            ></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+  );
+
+  if (links.length > 0) {
+    const entries = links
+      .map((link) => {
+        const id = link.dataset.navTarget;
+        if (!id) return null;
+        const target = document.getElementById(id);
+        if (!target) return null;
+        const section = target.closest('section') ?? target;
+        return { id, link, section };
+      })
+      .filter((item): item is { id: string; link: HTMLAnchorElement; section: Element } => item !== null);
+
+    const navList = document.querySelector<HTMLUListElement>('[data-nav-list]');
+    let activeId = '';
+
+    const setActive = (nextId: string) => {
+      if (nextId === activeId) return;
+      activeId = nextId;
+      for (const { id, link } of entries) {
+        const isActive = id === activeId;
+        link.dataset.active = isActive ? 'true' : 'false';
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+          if (navList && navList.scrollWidth > navList.clientWidth) {
+            const targetScroll =
+              link.offsetLeft - navList.clientWidth / 2 + link.clientWidth / 2;
+            navList.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+          }
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    const updateFromScroll = () => {
+      if (entries.length === 0) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 24;
+
+      if (atBottom) {
+        setActive(entries[entries.length - 1].id);
+        return;
+      }
+
+      const triggerY = Math.min(180, window.innerHeight * 0.28);
+      let current = '';
+
+      for (const { id, section } of entries) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= triggerY) {
+          current = id;
+        }
+      }
+
+      setActive(current);
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateFromScroll();
+        ticking = false;
+      });
+    };
+
+    for (const { id, link } of entries) {
+      link.addEventListener('click', () => {
+        setActive(id);
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateFromScroll();
+  }
+</script>

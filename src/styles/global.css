@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans";
+  --font-serif: "Plus Jakarta Sans";
+  --font-mono: "Plus Jakarta Sans";
+  --default-font-family: "Plus Jakarta Sans";
+  --default-mono-font-family: "Plus Jakarta Sans";
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    font-family: "Plus Jakarta Sans";
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    background-color: #0a0a0a;
+    color: #fafafa;
+    font-family: "Plus Jakarta Sans";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #0a0a0a;
+  }
+
+  #companies-heading,
+  #partnerships-heading,
+  #services-heading,
+  #communities-heading,
+  #closing-hero,
+  #closing-heading {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (min-width: 640px) {
+    #companies-heading,
+    #partnerships-heading,
+    #services-heading,
+    #communities-heading,
+    #closing-hero,
+    #closing-heading {
+      scroll-margin-top: 7rem;
+    }
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: heroReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-delay-1 {
+  animation-delay: 80ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 160ms;
+}
+
+.reveal-delay-3 {
+  animation-delay: 240ms;
+}
+
+.reveal-delay-4 {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

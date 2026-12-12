@@ -1,0 +1,509 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoSection, { type LogoItem } from '../components/LogoSection.astro';
+import PartnershipSection, {
+  type PartnershipItem,
+} from '../components/PartnershipSection.astro';
+import ServicesSection, {
+  type ServiceItem,
+} from '../components/ServicesSection.astro';
+import CommunityMarquee from '../components/CommunityMarquee.astro';
+import ClosingHero, { type ConnectLink } from '../components/ClosingHero.astro';
+import Navbar, { type NavItem } from '../components/Navbar.astro';
+
+const contactEmail = 'user.peteripung@gmail.com';
+
+const navItems: NavItem[] = [
+  { label: 'Home', href: '#hero-section', targetId: 'hero-section' },
+  { label: 'Experience', href: '#companies-heading', targetId: 'companies-heading' },
+  { label: 'Projects', href: '#partnerships-heading', targetId: 'partnerships-heading' },
+  { label: 'Services', href: '#services-heading', targetId: 'services-heading' },
+  { label: 'Communities', href: '#communities-heading', targetId: 'communities-heading' },
+  { label: 'Contact', href: '#closing-hero', targetId: 'closing-hero' },
+];
+
+const profileUrls = {
+  email: `mailto:${contactEmail}`,
+  telegram: 'https://t.me/peteripung',
+  facebook: 'https://www.facebook.com/peter.ipung',
+  instagram: 'https://www.instagram.com/peter.ipung/',
+  linkedin: 'https://www.linkedin.com/in/peteripung/',
+  threads: 'https://www.threads.com/@peter.ipung',
+  tiktok: 'https://www.tiktok.com/@peter.ipung',
+  twitter: 'https://x.com/peteripung',
+  youtube: 'https://www.youtube.com/@peteripung',
+  github: 'https://github.com/LucyFireID',
+} as const;
+
+const socialLinks = [
+  {
+    name: 'X (Twitter)',
+    href: profileUrls.twitter,
+    icon: 'twitter',
+    label: 'Follow Peter Ipung on X',
+  },
+  {
+    name: 'Telegram',
+    href: profileUrls.telegram,
+    icon: 'send',
+    label: 'Message Peter Ipung on Telegram',
+  },
+  {
+    name: 'LinkedIn',
+    href: profileUrls.linkedin,
+    icon: 'linkedin',
+    label: 'Connect with Peter Ipung on LinkedIn',
+  },
+  {
+    name: 'GitHub',
+    href: profileUrls.github,
+    icon: 'github',
+    label: 'View Peter Ipung on GitHub',
+  },
+] as const;
+
+const connectLinks: ConnectLink[] = [
+  { name: 'Email', href: profileUrls.email, icon: 'mail', external: false },
+  { name: 'Telegram', href: profileUrls.telegram, icon: 'send', external: true },
+  { name: 'Facebook', href: profileUrls.facebook, icon: 'facebook', external: true },
+  { name: 'Instagram', href: profileUrls.instagram, icon: 'instagram', external: true },
+  { name: 'LinkedIn', href: profileUrls.linkedin, icon: 'linkedin', external: true },
+  { name: 'Threads', href: profileUrls.threads, icon: 'threads', external: true },
+  { name: 'TikTok', href: profileUrls.tiktok, icon: 'tiktok', external: true },
+  { name: 'Twitter', href: profileUrls.twitter, icon: 'twitter', external: true },
+  { name: 'YouTube', href: profileUrls.youtube, icon: 'youtube', external: true },
+  { name: 'GitHub', href: profileUrls.github, icon: 'github', external: true },
+];
+
+// Company logos (200x80 files in public/logos/)
+const companies: LogoItem[] = [
+  {
+    name: 'Dropnetics',
+    location: 'Indonesia',
+    role: 'Business Development Manager',
+    period: 'December 2025 - Present',
+    highlights: [
+      'Built and managed a Web3 community of 1,500+ members across Discord and X, driving consistent engagement through daily airdrop updates, discussions, and educational initiatives.',
+      'Developed and executed multi-platform content strategies across Discord, X, Telegram, Instagram, YouTube, and blogs to grow community reach and maintain consistent messaging.',
+      'Produced 40+ educational content pieces, including short-form videos, threads, and written guides, simplifying complex Web3 concepts into practical, actionable insights.',
+      'Moderated community discussions, managed content workflows, and maintained high-quality information sharing, fostering trust, collaboration, and sustained member participation.',
+      'Streamlined community operations and content production processes, improving execution efficiency and supporting scalable community growth.',
+    ],
+    logo: '/logos/dropnetics.png',
+  },
+  {
+    name: 'Morfolabs',
+    location: 'Indonesia',
+    role: 'Marketing Operations',
+    period: 'February 2024 - February 2026',
+    highlights: [
+      'Managed and delivered Web3 marketing and community services for 9+ client projects, overseeing community management, content execution, social media operations, and growth initiatives across multiple platforms.',
+      'Executed Web3 marketing campaigns using Discord, X, Galxe, QuestN, and Notion, driving community engagement, campaign participation, and user acquisition through coordinated execution.',
+      'Collaborated directly with clients and cross-functional teams to translate business objectives into actionable campaign plans, ensuring consistent delivery and alignment with project goals.',
+      'Streamlined workflows for content creation, community management, and campaign operations, improving execution efficiency and enabling scalable project delivery.',
+      'Supported multiple client projects simultaneously in a fast-paced agency environment, maintaining high-quality execution, responsiveness, and effective stakeholder communication.',
+    ],
+    logo: '/logos/morfolabs.png',
+  },
+  {
+    name: 'Orbler',
+    location: 'South Korea',
+    role: 'Marketing Operations',
+    period: 'January 2025 - January 2026',
+    highlights: [
+      'Reactivated and scaled a previously dormant Discord community from 0 to 5,000+ members within 2 months by implementing structured engagement, onboarding, and retention initiatives.',
+      'Designed and executed Web3 growth campaigns using Galxe and X, increasing social media followers from 0 to 4,000+ within 3 months and generating 150K+ impressions to enhance brand visibility.',
+      'Developed community engagement and retention frameworks that encouraged repeat participation, strengthened member loyalty, and sustained long-term community activity.',
+      'Owned SEO and content strategy, producing 20+ long-form WordPress articles optimized with Ahrefs and Google Analytics to improve organic visibility and traffic.',
+      'Collaborated across marketing, content, and community teams to align campaigns, optimize user acquisition, and create a seamless growth journey from awareness to retention.',
+    ],
+    logo: '/logos/orbler.png',
+  },
+  {
+    name: 'Reku',
+    location: 'Indonesia',
+    role: 'Rekru Mentor',
+    period: 'December 2022 - July 2023',
+    highlights: [
+      'Led an offline Web3 and cryptocurrency education event at UIN Walisongo Semarang, introducing 100+ students to Reku and fundamental crypto concepts through engaging presentations.',
+      'Drove community growth by acquiring 100+ new followers through campus activations, direct outreach, and interactive educational sessions.',
+      'Facilitated community engagement by creating an interactive learning environment that encouraged participation, discussions, and continued interest beyond the event.',
+      'Coordinated with Reku representatives and campus organizers to align event objectives, messaging, logistics, and execution for a successful program delivery.',
+      'Managed end-to-end event operations, including planning, communication, venue coordination, and on-site execution, ensuring a smooth and well-organized event.',
+    ],
+    logo: '/logos/reku.png',
+  },
+  {
+    name: 'Omnisea',
+    location: 'Poland',
+    role: 'Community Manager',
+    period: 'May 2022 - June 2023',
+    highlights: [
+      'Progressed from Contributor to Ambassador, Moderator, and Community Manager through consistent leadership, community support, and operational contributions within a growing Web3 ecosystem.',
+      'Designed and implemented a structured Discord community framework, including channels, roles, moderation processes, and engagement systems, supporting 10,000+ members.',
+      'Scaled the community from approximately 1,000 to 10,000+ members by executing engagement campaigns, community events, and growth initiatives in collaboration with the core team.',
+      'Moderated discussions, onboarded new members, and maintained a positive, well-organized community environment that improved participation and long-term retention.',
+      'Collaborated with cross-functional teams to execute campaigns, support community operations, and sustain engagement during periods of rapid ecosystem growth.',
+    ],
+    logo: '/logos/omnisea.png',
+  },
+  {
+    name: 'ARCH Crypton Game',
+    location: 'Singapore',
+    role: 'Community Manager',
+    period: 'October 2019 - September 2020',
+    highlights: [
+      'Built and scaled a GameFi Telegram community from 0 to 5,000 members by implementing structured engagement strategies, moderation, and consistent project updates.',
+      'Managed daily community operations for 5,000+ members, moderating discussions, responding to user inquiries, and fostering a positive, high-quality community environment.',
+      'Executed community engagement campaigns, announcements, and interactive initiatives that increased participation, improved retention, and sustained project momentum.',
+      'Collaborated with the core team to coordinate campaign execution, communicate project milestones, and ensure consistent messaging across the community.',
+      'Served as the primary liaison between users and the project team by collecting community feedback, identifying user needs, and providing actionable insights to enhance community experience and engagement.',
+    ],
+    logo: '/logos/arch-crypton-game.png',
+  },
+];
+
+// External project partnerships (add screenshots in public/partnerships/ and partner logos in public/logos/)
+const partnerships: PartnershipItem[] = [
+  {
+    title: 'Partnership Project 01',
+    partnerName: 'Partner 01',
+    summary: 'Ecosystem collaboration, community activation, and campaign growth.',
+    sourceLabel: 'View source',
+    sourceUrl: 'https://example.com',
+  },
+  {
+    title: 'Partnership Project 02',
+    partnerName: 'Partner 02',
+    summary: 'Co-marketing initiative and cross-community engagement.',
+    sourceLabel: 'View source',
+    sourceUrl: 'https://example.com',
+  },
+  {
+    title: 'Partnership Project 03',
+    partnerName: 'Partner 03',
+    summary: 'Strategic integration support and Web3 launch campaign.',
+    sourceLabel: 'View source',
+    sourceUrl: 'https://example.com',
+  },
+  {
+    title: 'Partnership Project 04',
+    partnerName: 'Partner 04',
+    summary: 'AI-powered community tooling and partner growth sprint.',
+    sourceLabel: 'View source',
+    sourceUrl: 'https://example.com',
+  },
+];
+
+const services: ServiceItem[] = [
+  {
+    number: '01',
+    title: 'Web3 GTM Consulting',
+    category: 'Strategy & Advisory',
+    description:
+      'Go-to-market strategy, narrative positioning, and launch roadmaps built for Web3 teams.',
+    icon: 'compass',
+    scope: [
+      'Token & product launch strategy',
+      'Narrative & market positioning',
+      'Ecosystem & partner roadmap',
+    ],
+  },
+  {
+    number: '02',
+    title: 'CEX Listing',
+    category: 'Exchange & Launch',
+    description:
+      'End-to-end centralized exchange listing coordination, readiness, and launch-window momentum.',
+    icon: 'landmark',
+    scope: [
+      'Listing readiness & exchange coordination',
+      'Timeline & announcement alignment',
+      'Launch-window marketing momentum',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Marketing Campaigns',
+    category: 'Campaign Architecture',
+    description:
+      'Full-funnel campaign planning and execution engineered to build sustained market momentum.',
+    icon: 'megaphone',
+    scope: [
+      'Multi-channel campaign strategy',
+      'Launch sprints & creative direction',
+      'End-to-end marketing operations',
+    ],
+  },
+  {
+    number: '04',
+    title: 'User Acquisition Campaigns',
+    category: 'Growth & Adoption',
+    description:
+      'Performance-driven acquisition funnels and activation loops focused on genuine user adoption.',
+    icon: 'trending-up',
+    scope: [
+      'On-chain & off-chain acquisition funnels',
+      'Quest, referral & onboarding loops',
+      'Conversion & retention optimization',
+    ],
+  },
+  {
+    number: '05',
+    title: 'KOL Outreach',
+    category: 'Creator Distribution',
+    description:
+      'Targeted outreach and coordination with vetted Web3 creators to amplify high-signal narratives.',
+    icon: 'share-2',
+    scope: [
+      'Vetted KOL sourcing & negotiation',
+      'Campaign briefing & narrative alignment',
+      'Coordinated distribution across X & Telegram',
+    ],
+  },
+  {
+    number: '06',
+    title: 'Offline Event Handling',
+    category: 'IRL Events & Activations',
+    description:
+      'End-to-end planning and on-ground execution for Web3 meetups, side events, and IRL brand activations.',
+    icon: 'calendar',
+    scope: [
+      'Meetup, panel & side-event management',
+      'Venue, logistics & partner coordination',
+      'Speaker flow & attendee experience',
+    ],
+  },
+  {
+    number: '07',
+    title: 'Community Handling',
+    category: 'Community Ops',
+    description:
+      'Hands-on daily community management, moderation, and engagement loops that turn members into advocates.',
+    icon: 'users',
+    scope: [
+      'Discord & Telegram community operations',
+      'Moderator & ambassador workflows',
+      'AMAs, community events & sentiment tracking',
+    ],
+  },
+  {
+    number: '08',
+    title: 'SEO & PR',
+    category: 'Organic & Press',
+    description:
+      'Search strategy, technical SEO, and Web3 media PR designed to build lasting credibility and organic discovery.',
+    icon: 'search',
+    scope: [
+      'Web3 keyword & on-page SEO optimization',
+      'Media placements, press releases & PR outreach',
+      'Compounding organic traffic & brand authority',
+    ],
+  },
+  {
+    number: '09',
+    title: 'Content Creation',
+    category: 'Narratives & Copy',
+    description:
+      'Sharp, persuasive narratives, X threads, and campaign assets that communicate your value clearly.',
+    icon: 'pen-tool',
+    scope: [
+      'X threads, announcements & brand copy',
+      'Product explainers & campaign storytelling',
+      'Consistent editorial voice across channels',
+    ],
+  },
+];
+
+// Community logos (200x80 files in public/communities/)
+const communities: LogoItem[] = [
+  { name: 'Dropnetics', logo: '/communities/dropnetics.png' },
+  { name: 'Loker Kripto', logo: '/communities/loker-kripto.png' },
+  { name: 'Remix Community', logo: '/communities/remix-community.png' },
+  { name: 'Ruang Airdrop', logo: '/communities/ruang-airdrop.png' },
+];
+---
+
+<BaseLayout
+  title="Peter Ipung — Web3 and AI Agent Enthusiast"
+  description="Peter Ipung — Web3 and AI Agent Enthusiast helping Web3 teams build communities, business development, drive sustainable growth, develop AI-powered products, and transform ideas into your target."
+>
+  <Navbar items={navItems} />
+
+  <main class="relative w-full">
+    <canvas
+      id="cosmos-canvas"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-0 h-full w-full"
+    ></canvas>
+
+    <section
+      id="hero-section"
+      aria-labelledby="hero-heading"
+      class="relative z-10 flex min-h-dvh w-full items-center overflow-hidden px-6 pt-24 pb-12 sm:px-10 sm:pt-28 md:px-14 lg:px-20"
+    >
+      <!-- Engraved Space & Planets Backdrop -->
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <img
+          src="/art/space-cosmos.webp"
+          alt=""
+          fetchpriority="high"
+          class="h-full w-full object-cover object-center opacity-[0.28] mix-blend-screen [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/70 via-[#0A0A0A]/25 to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-5xl">
+        <!-- Primary Headline -->
+        <div class="reveal">
+          <h1
+            id="hero-heading"
+            class="text-[clamp(3.125rem,9vw,6.75rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-[#FAFAFA]"
+          >
+            Peter Ipung
+          </h1>
+        </div>
+
+        <!-- Hairline Split Content Grid -->
+        <div class="mt-10 border-t border-[#262626] pt-8 sm:mt-14 sm:pt-10 md:mt-16 md:grid md:grid-cols-12 md:gap-10 lg:gap-14">
+          <!-- Role & Focus -->
+          <div class="reveal reveal-delay-2 md:col-span-5">
+            <p class="text-lg font-medium tracking-[-0.015em] text-[#FAFAFA] sm:text-xl">
+              Web3 and AI Agent Enthusiast
+            </p>
+            <p class="mt-2 max-w-xs text-sm leading-relaxed text-[#A3A3A3]">
+              Teaching AI agents to build Web3 communities before they replace me.
+            </p>
+          </div>
+
+          <!-- Introduction, CTA & Social Links -->
+          <div class="reveal reveal-delay-3 mt-6 md:col-span-7 md:mt-0">
+            <p class="max-w-xl text-base leading-[1.75] text-[#D4D4D4] sm:text-[1.0625rem]">
+              I help Web3 teams build communities, business development, drive
+              sustainable growth, develop AI-powered products, and transform ideas
+              into your target.
+            </p>
+
+            <div class="reveal reveal-delay-4 mt-8 flex flex-wrap items-center justify-between gap-6 sm:mt-10">
+              <a
+                href={`mailto:${contactEmail}`}
+                class="group inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[#0A0A0A] transition-all duration-200 hover:bg-[#E5E5E5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>Get in touch</span>
+                <i
+                  data-lucide="arrow-up-right"
+                  class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                ></i>
+              </a>
+
+              <nav aria-label="Social media links">
+                <ul class="flex items-center gap-2.5">
+                  {socialLinks.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#A3A3A3] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                      >
+                        <i
+                          data-lucide={item.icon}
+                          class="h-[17px] w-[17px]"
+                          aria-hidden="true"
+                        ></i>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Launch Story: Rocket Ascent, Exhaust Column & Liftoff Smoke -->
+    <div class="relative">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none"
+      >
+        <!-- Synchronized 75%-axis track across all breakpoints (left = 75% - 0.75 * width) -->
+        <div
+          class="relative -left-[60%] h-full w-[180%] bg-black opacity-[0.26] mix-blend-screen sm:-left-[33%] sm:w-[144%] lg:-left-[18%] lg:w-[124%] 2xl:-left-[9%] 2xl:w-[112%]"
+        >
+          <!-- Continuous Vertical Exhaust Bridge connecting nozzle to ground plume -->
+          <div
+            class="absolute inset-x-0 top-[74vw] bottom-[22vw] mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)] sm:top-[59vw] sm:bottom-[18vw] lg:top-[51vw] lg:bottom-[15vw] 2xl:top-[46vw] 2xl:bottom-[14vw]"
+            style="background-image: url('/art/exhaust-trail.webp'); background-repeat: repeat-y; background-position: center top; background-size: 100% auto;"
+          ></div>
+
+          <!-- Top: Ascending Rocket -->
+          <img
+            src="/art/rocket-ascent.webp"
+            alt=""
+            loading="lazy"
+            class="absolute inset-x-0 top-0 h-auto w-full mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_74%,transparent_98%)]"
+          />
+
+          <!-- Bottom: Ground Liftoff Plume & Clouds -->
+          <img
+            src="/art/liftoff-smoke.webp"
+            alt=""
+            loading="lazy"
+            class="absolute inset-x-0 bottom-0 h-auto w-full mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_88%,transparent_100%)]"
+          />
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A0A0A]/65 via-[#0A0A0A]/25 to-transparent"></div>
+      </div>
+
+      <LogoSection
+        id="companies-heading"
+        heading="Where I've worked."
+        subtitle="Companies and teams I've been part of"
+        hint="Click any logo to view details"
+        enableModal
+        items={companies}
+      />
+
+      <PartnershipSection
+        id="partnerships-heading"
+        heading="Projects I've partnered with."
+        subtitle="Collaborations and partnerships outside my main roles"
+        items={partnerships}
+      />
+
+      <ServicesSection
+        id="services-heading"
+        heading="How I can help."
+        subtitle="Services built for Web3 growth, launches, and community traction"
+        items={services}
+        email={contactEmail}
+      />
+
+      <CommunityMarquee
+        id="communities-heading"
+        heading="Backed by communities."
+        subtitle="Web3 communities and collectives supporting reach, events, and launches"
+        items={communities}
+      />
+    </div>
+
+    <ClosingHero id="closing-heading" connectLinks={connectLinks} email={contactEmail} />
+  </main>
+
+  <script>
+    import { initCosmosJourney } from '../scripts/particles';
+
+    const canvas = document.getElementById('cosmos-canvas');
+    if (canvas instanceof HTMLCanvasElement) {
+      initCosmosJourney(canvas);
+    }
+  </script>
+</BaseLayout>

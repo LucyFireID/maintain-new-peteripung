@@ -1,0 +1,379 @@
+---
+export interface LogoItem {
+  name: string;
+  location?: string;
+  role?: string;
+  period?: string;
+  details?: string;
+  highlights?: string[];
+  logo?: string;
+  href?: string;
+}
+
+interface Props {
+  id: string;
+  heading: string;
+  subtitle: string;
+  hint?: string;
+  items: LogoItem[];
+  enableModal?: boolean;
+  isLast?: boolean;
+}
+
+const {
+  id,
+  heading,
+  subtitle,
+  hint,
+  items,
+  enableModal = false,
+  isLast = false,
+} = Astro.props;
+
+const dialogTitleId = `${id}-dialog-title`;
+---
+
+<section
+  aria-labelledby={id}
+  class:list={[
+    'relative z-10 w-full px-6 pt-4 sm:px-10 md:px-14 lg:px-20',
+    isLast ? 'pb-20 sm:pb-28' : 'pb-16 sm:pb-20',
+  ]}
+>
+  <div class="mx-auto w-full max-w-5xl border-t border-[#262626] pt-14 sm:pt-20">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <h2
+        id={id}
+        class="text-[clamp(1.75rem,3.4vw,2.375rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[#FAFAFA]"
+      >
+        {heading}
+      </h2>
+      <p class="text-sm text-[#A3A3A3]">
+        {subtitle}
+      </p>
+    </div>
+
+    <ul class="mt-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-10 sm:mt-14 sm:gap-x-8 sm:gap-y-12">
+      {items.map((item) => {
+        const label = item.role ? `${item.name} — ${item.role}` : item.name;
+        const Tag = enableModal ? 'button' : item.href ? 'a' : 'div';
+        const itemProps = enableModal
+          ? {
+              type: 'button' as const,
+              'data-logo-trigger': '',
+              'data-name': item.name,
+              'data-location': item.location ?? '',
+              'data-role': item.role ?? '',
+              'data-period': item.period ?? '',
+              'data-details': item.details ?? '',
+              'data-highlights': item.highlights ? JSON.stringify(item.highlights) : '',
+              'data-logo': item.logo ?? '',
+              'data-href': item.href ?? '',
+              'aria-label': `View details for ${label}`,
+            }
+          : item.href
+            ? {
+                href: item.href,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+                'aria-label': label,
+              }
+            : {};
+
+        return (
+          <li class="w-[calc(50%-12px)] sm:w-[calc(50%-16px)] lg:w-[calc(25%-24px)]">
+            <Tag
+              {...itemProps}
+              class:list={[
+                'group flex h-[55px] w-full items-center justify-center rounded-xl transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-20',
+                enableModal || item.href ? 'cursor-pointer' : '',
+              ]}
+            >
+              {item.logo ? (
+                <img
+                  src={item.logo}
+                  alt={`${item.name} logo`}
+                  loading="lazy"
+                  class="h-[55px] w-auto max-w-full object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20"
+                />
+              ) : (
+                <span class="flex h-full w-full max-w-[140px] items-center justify-center rounded-xl border border-dashed border-[#242424] text-xs font-medium tracking-[0.04em] text-[#525252] transition-colors duration-200 group-hover:border-[#404040] group-hover:text-[#8C8C8C] sm:max-w-[200px]">
+                  {item.name}
+                </span>
+              )}
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+
+    {hint && (
+      <p class="mt-10 flex items-center justify-center gap-2 text-xs tracking-[0.02em] text-[#737373]">
+        <i data-lucide="mouse-pointer-click" class="h-3.5 w-3.5" aria-hidden="true"></i>
+        <span>{hint}</span>
+      </p>
+    )}
+  </div>
+
+  {enableModal && (
+    <dialog
+      data-logo-dialog
+      aria-labelledby={dialogTitleId}
+      class="m-auto w-[calc(100%-2rem)] max-w-xl overflow-hidden overscroll-none rounded-2xl border border-[#262626] bg-[#111111] p-0 text-[#FAFAFA] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+    >
+      <div class="no-scrollbar max-h-[85dvh] overflow-y-auto overscroll-contain p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex h-12 items-center sm:h-14">
+            <img
+              data-dialog-logo
+              src=""
+              alt=""
+              class="hidden h-10 w-auto max-w-[160px] object-contain sm:h-12"
+            />
+          </div>
+          <button
+            type="button"
+            data-dialog-close
+            aria-label="Close details"
+            class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#262626] bg-[#171717] text-[#A3A3A3] transition-colors duration-200 hover:border-[#525252] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="mt-5 border-t border-[#222222] pt-5">
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] sm:items-baseline sm:gap-x-6 sm:gap-y-2">
+            <h3
+              id={dialogTitleId}
+              data-dialog-name
+              class="text-lg font-semibold leading-tight tracking-[-0.025em] text-[#FAFAFA] sm:col-start-1 sm:row-start-1 sm:text-[1.375rem]"
+            ></h3>
+
+            <p
+              data-dialog-role
+              class="mt-1 hidden text-sm font-medium leading-[1.45] text-[#D4D4D4] sm:col-start-1 sm:row-start-2 sm:mt-0 sm:text-[0.9375rem]"
+            ></p>
+
+            <span
+              data-dialog-period
+              class="mt-2.5 hidden text-xs font-medium leading-tight tracking-[0.01em] text-[#A3A3A3] whitespace-nowrap sm:col-start-2 sm:row-start-1 sm:mt-0 sm:justify-self-end sm:text-right"
+            ></span>
+
+            <p
+              data-dialog-location
+              class="mt-1 hidden text-xs leading-[1.45] text-[#737373] whitespace-nowrap sm:col-start-2 sm:row-start-2 sm:mt-0 sm:justify-self-end sm:text-right"
+            >
+              <i
+                data-lucide="map-pin"
+                class="mr-1.5 inline-block h-3.5 w-3.5 align-[-0.18em]"
+                aria-hidden="true"
+              ></i><span data-dialog-location-text></span>
+            </p>
+          </div>
+
+          <div
+            data-dialog-body
+            class="mt-5 hidden border-t border-[#222222] pt-5"
+          >
+            <ul data-dialog-highlights class="hidden space-y-3.5"></ul>
+            <p
+              data-dialog-details
+              class="hidden text-sm leading-relaxed text-[#A3A3A3]"
+            ></p>
+          </div>
+
+          <div data-dialog-link-wrap class="mt-5 hidden border-t border-[#202020] pt-4">
+            <a
+              data-dialog-link
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            >
+              <span>Visit website</span>
+              <i
+                data-lucide="arrow-up-right"
+                class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+                aria-hidden="true"
+              ></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  )}
+</section>
+
+<script>
+  let scrollLocked = false;
+  let savedHtmlOverflow = '';
+  let savedHtmlOverscroll = '';
+  let savedBodyOverflow = '';
+  let savedBodyPaddingRight = '';
+  let savedHeaderRight = '';
+
+  const lockPageScroll = () => {
+    if (scrollLocked) return;
+    const scrollbarWidth =
+      window.innerWidth - document.documentElement.clientWidth;
+    const header = document.querySelector('header.fixed') as HTMLElement | null;
+
+    savedHtmlOverflow = document.documentElement.style.overflow;
+    savedHtmlOverscroll = document.documentElement.style.overscrollBehavior;
+    savedBodyOverflow = document.body.style.overflow;
+    savedBodyPaddingRight = document.body.style.paddingRight;
+    savedHeaderRight = header ? header.style.right : '';
+
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      if (header) header.style.right = `${scrollbarWidth}px`;
+    }
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.style.overscrollBehavior = 'none';
+    document.body.style.overflow = 'hidden';
+    scrollLocked = true;
+  };
+
+  const unlockPageScroll = () => {
+    if (!scrollLocked) return;
+    const header = document.querySelector('header.fixed') as HTMLElement | null;
+
+    document.documentElement.style.overflow = savedHtmlOverflow;
+    document.documentElement.style.overscrollBehavior = savedHtmlOverscroll;
+    document.body.style.overflow = savedBodyOverflow;
+    document.body.style.paddingRight = savedBodyPaddingRight;
+    if (header) header.style.right = savedHeaderRight;
+    scrollLocked = false;
+  };
+
+  const sections = document.querySelectorAll('section');
+
+  sections.forEach((section) => {
+    const dialog = section.querySelector('[data-logo-dialog]') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    const triggers = section.querySelectorAll('[data-logo-trigger]');
+    const closeBtn = dialog.querySelector('[data-dialog-close]');
+    const logoEl = dialog.querySelector('[data-dialog-logo]') as HTMLImageElement | null;
+    const nameEl = dialog.querySelector('[data-dialog-name]');
+    const roleEl = dialog.querySelector('[data-dialog-role]');
+    const periodEl = dialog.querySelector('[data-dialog-period]');
+    const locationEl = dialog.querySelector('[data-dialog-location]');
+    const locationTextEl = dialog.querySelector('[data-dialog-location-text]');
+    const bodyEl = dialog.querySelector('[data-dialog-body]');
+    const highlightsEl = dialog.querySelector('[data-dialog-highlights]');
+    const detailsEl = dialog.querySelector('[data-dialog-details]');
+    const linkWrap = dialog.querySelector('[data-dialog-link-wrap]');
+    const linkEl = dialog.querySelector('[data-dialog-link]') as HTMLAnchorElement | null;
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const el = trigger as HTMLElement;
+        const name = el.dataset.name || '';
+        const location = el.dataset.location || '';
+        const role = el.dataset.role || '';
+        const period = el.dataset.period || '';
+        const details = el.dataset.details || '';
+        const highlightsRaw = el.dataset.highlights || '';
+        const logo = el.dataset.logo || '';
+        const href = el.dataset.href || '';
+
+        let highlights: string[] = [];
+        if (highlightsRaw) {
+          try {
+            const parsed = JSON.parse(highlightsRaw);
+            if (Array.isArray(parsed)) {
+              highlights = parsed.filter((item): item is string => typeof item === 'string');
+            }
+          } catch {
+            highlights = [];
+          }
+        }
+
+        if (nameEl) {
+          nameEl.textContent = name;
+        }
+
+        if (logoEl) {
+          if (logo) {
+            logoEl.src = logo;
+            logoEl.alt = `${name} logo`;
+            logoEl.classList.remove('hidden');
+          } else {
+            logoEl.classList.add('hidden');
+          }
+        }
+
+        if (roleEl) {
+          roleEl.textContent = role;
+          roleEl.classList.toggle('hidden', !role);
+        }
+
+        if (periodEl) {
+          periodEl.textContent = period;
+          periodEl.classList.toggle('hidden', !period);
+        }
+
+        if (locationEl && locationTextEl) {
+          locationTextEl.textContent = location;
+          locationEl.classList.toggle('hidden', !location);
+        }
+
+        if (highlightsEl) {
+          highlightsEl.replaceChildren();
+          if (highlights.length > 0) {
+            highlights.forEach((point) => {
+              const li = document.createElement('li');
+              li.className = 'flex items-start gap-3 text-sm leading-[1.65] text-[#D4D4D4]';
+
+              const dot = document.createElement('span');
+              dot.className = 'mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#737373]';
+              dot.setAttribute('aria-hidden', 'true');
+
+              const text = document.createElement('span');
+              text.textContent = point;
+
+              li.append(dot, text);
+              highlightsEl.appendChild(li);
+            });
+            highlightsEl.classList.remove('hidden');
+          } else {
+            highlightsEl.classList.add('hidden');
+          }
+        }
+
+        if (detailsEl) {
+          detailsEl.textContent = details;
+          detailsEl.classList.toggle('hidden', !details || highlights.length > 0);
+        }
+
+        if (bodyEl) {
+          const hasBody = highlights.length > 0 || Boolean(details);
+          bodyEl.classList.toggle('hidden', !hasBody);
+        }
+
+        if (linkWrap && linkEl) {
+          if (href) {
+            linkEl.href = href;
+            linkWrap.classList.remove('hidden');
+          } else {
+            linkWrap.classList.add('hidden');
+          }
+        }
+
+        lockPageScroll();
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('close', unlockPageScroll);
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
+  });
+</script>

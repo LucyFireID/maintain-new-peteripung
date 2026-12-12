@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Peter Ipung — Web3 and AI Agent Enthusiast',
+  description = 'Personal portfolio of Peter Ipung, a Web3 and AI Agent Enthusiast helping Web3 teams build communities, drive sustainable growth, and develop AI-powered products.',
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <meta name="robots" content="index, follow" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Peter Ipung" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_US" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <!-- Minimalist Inline SVG Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FAFAFA'/%3E%3Cpath d='M11 23V9h6.2c2.9 0 4.8 1.6 4.8 4.2 0 2.6-1.9 4.2-4.8 4.2H13.6V23H11zm2.6-7.8h3.3c1.5 0 2.4-.7 2.4-2s-.9-2-2.4-2h-3.3v4z' fill='%230A0A0A'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts CDN: Plus Jakarta Sans exclusively -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Lucide Icons via CDN -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"
+    ></script>
+  </head>
+  <body class="bg-[#0A0A0A] text-[#FAFAFA] antialiased selection:bg-white selection:text-[#0A0A0A]">
+    <slot />
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const lucideApi = (window as Window & { lucide?: { createIcons: () => void } }).lucide;
+        if (lucideApi) {
+          lucideApi.createIcons();
+        }
+      });
+
+      const scrollToAnchor = (targetId: string, smooth = true) => {
+        if (!targetId) return false;
+        const target = document.getElementById(targetId);
+        if (!target) return false;
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const behavior: ScrollBehavior = smooth && !reducedMotion ? 'smooth' : 'auto';
+
+        if (targetId === 'hero-section') {
+          window.scrollTo({ top: 0, behavior });
+        } else {
+          target.scrollIntoView({ behavior, block: 'start' });
+        }
+        return true;
+      };
+
+      const clearUrlHash = () => {
+        if (window.location.hash) {
+          history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+        }
+      };
+
+      document.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey
+        ) {
+          return;
+        }
+
+        const origin = event.target as Element | null;
+        const link = origin?.closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!link) return;
+
+        const href = link.getAttribute('href') ?? '';
+        const targetId = href.slice(1);
+        if (!targetId) return;
+
+        if (scrollToAnchor(targetId, true)) {
+          event.preventDefault();
+          clearUrlHash();
+        }
+      });
+
+      const handleLocationHash = () => {
+        if (window.location.hash.length > 1) {
+          scrollToAnchor(window.location.hash.slice(1), false);
+          clearUrlHash();
+        }
+      };
+
+      window.addEventListener('hashchange', handleLocationHash);
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', handleLocationHash);
+      } else {
+        handleLocationHash();
+      }
+    </script>
+  </body>
+</html>

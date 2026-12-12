@@ -1,0 +1,151 @@
+---
+import type { LogoItem } from './LogoSection.astro';
+
+interface Props {
+  id: string;
+  heading: string;
+  subtitle: string;
+  items: LogoItem[];
+}
+
+const { id, heading, subtitle, items } = Astro.props;
+
+const rows = [
+  { direction: 'marquee-left', data: items },
+  { direction: 'marquee-right', data: [...items].reverse() },
+] as const;
+
+// Repeat small logo sets so each half of the -50% loop exceeds container width
+const copies = items.length < 6 ? [0, 1, 2, 3] : [0, 1];
+---
+
+<section
+  aria-labelledby={id}
+  class="relative z-10 w-full px-6 pb-16 pt-4 sm:px-10 sm:pb-20 md:px-14 lg:px-20"
+>
+  <div class="mx-auto w-full max-w-5xl border-t border-[#262626] pt-14 sm:pt-20">
+    <!-- Section Header -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <h2
+        id={id}
+        class="text-[clamp(1.75rem,3.4vw,2.375rem)] font-semibold leading-[1.15] tracking-[-0.03em] text-[#FAFAFA]"
+      >
+        {heading}
+      </h2>
+      <p class="text-sm text-[#A3A3A3]">
+        {subtitle}
+      </p>
+    </div>
+
+    <!-- Dual Opposing Logo-Only Streams -->
+    <div class="mt-12 space-y-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)] sm:mt-14 sm:space-y-10">
+      {rows.map((row) => (
+        <div class="marquee-row overflow-hidden py-1">
+          <div class:list={['marquee-track flex w-max', row.direction]}>
+            {copies.map((dupIndex) => (
+              <ul
+                aria-hidden={dupIndex > 0 ? 'true' : undefined}
+                class:list={[
+                  'marquee-group flex shrink-0 items-center gap-8 pr-8 sm:gap-12 sm:pr-12',
+                  dupIndex > 0 ? 'marquee-duplicate' : '',
+                ]}
+              >
+                {row.data.map((community) => {
+                  const Tag = community.href ? 'a' : 'div';
+                  const linkProps = community.href
+                    ? {
+                        href: community.href,
+                        target: '_blank',
+                        rel: 'noopener noreferrer',
+                        ...(dupIndex === 0
+                          ? { 'aria-label': community.name }
+                          : { tabindex: -1 }),
+                      }
+                    : {};
+
+                  return (
+                    <li class="shrink-0">
+                      <Tag
+                        {...linkProps}
+                        class:list={[
+                          'group flex h-[55px] items-center justify-center rounded-xl transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:h-20',
+                          community.href ? 'cursor-pointer' : '',
+                        ]}
+                      >
+                        {community.logo ? (
+                          <img
+                            src={community.logo}
+                            alt={dupIndex === 0 ? `${community.name} logo` : ''}
+                            loading="lazy"
+                            class="h-[55px] w-auto max-w-[160px] object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20 sm:max-w-[200px]"
+                          />
+                        ) : (
+                          <span class="flex h-full w-[140px] items-center justify-center rounded-xl border border-dashed border-[#242424] text-xs font-medium tracking-[0.04em] text-[#525252] transition-colors duration-200 group-hover:border-[#404040] group-hover:text-[#8C8C8C] sm:w-[200px]">
+                            {community.name}
+                          </span>
+                        )}
+                      </Tag>
+                    </li>
+                  );
+                })}
+              </ul>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes marqueeLeft {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes marqueeRight {
+    from {
+      transform: translate3d(-50%, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .marquee-left {
+    animation: marqueeLeft 30s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-right {
+    animation: marqueeRight 34s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee-row:hover .marquee-track,
+  .marquee-row:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      width: 100%;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      padding-right: 0;
+    }
+
+    .marquee-duplicate {
+      display: none;
+    }
+  }
+</style>
