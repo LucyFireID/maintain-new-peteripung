@@ -1,12 +1,21 @@
 ---
-export interface PartnershipItem {
+export interface PartnershipContentItem {
   title: string;
-  partnerName: string;
+  url: string;
+  type?: string;
+  date?: string;
+}
+
+export interface PartnershipItem {
+  name: string;
+  title?: string;
   summary?: string;
   screenshot?: string;
-  partnerLogo?: string;
+  logo?: string;
+  projectUrl?: string;
   sourceLabel?: string;
-  sourceUrl: string;
+  sourceUrl?: string;
+  contents?: PartnershipContentItem[];
 }
 
 interface Props {
@@ -17,6 +26,7 @@ interface Props {
 }
 
 const { id, heading, subtitle, items } = Astro.props;
+const dialogTitleId = `${id}-dialog-title`;
 ---
 
 <section
@@ -42,16 +52,16 @@ const { id, heading, subtitle, items } = Astro.props;
         <button
           type="button"
           data-slider-prev
-          aria-label="Previous partnership card"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
+          aria-label="Previous project card"
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
         >
           <i data-lucide="arrow-left" class="h-4 w-4" aria-hidden="true"></i>
         </button>
         <button
           type="button"
           data-slider-next
-          aria-label="Next partnership card"
-          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
+          aria-label="Next project card"
+          class="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#262626] bg-[#121212] text-[#D4D4D4] transition-all duration-200 hover:border-[#FAFAFA] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:pointer-events-none disabled:opacity-35"
         >
           <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
         </button>
@@ -63,96 +73,131 @@ const { id, heading, subtitle, items } = Astro.props;
       <ul
         data-slider-track
         tabindex="0"
-        aria-label="Partnership projects"
+        aria-label="Promoted projects"
         class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:gap-6"
       >
-        {items.map((item) => (
-          <li class="w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-12px)]">
-            <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#242424] bg-[#111111] transition-colors duration-200 hover:border-[#404040]">
-              <!-- Screenshot Frame + Top-Right Partner Logo -->
-              <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#202020] bg-[#161616]">
-                {item.screenshot ? (
-                  <img
-                    src={item.screenshot}
-                    alt={`${item.title} screenshot`}
-                    loading="lazy"
-                    class="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
-                  />
-                ) : (
-                  <div
-                    class="flex h-full w-full flex-col justify-between p-5 select-none"
-                    aria-hidden="true"
-                  >
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
-                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
-                      <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
-                    </div>
-                    <div class="mx-auto flex w-full max-w-[220px] flex-col items-center gap-2.5">
-                      <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[#2E2E2E] text-[#666666]">
-                        <i data-lucide="image" class="h-4 w-4"></i>
-                      </span>
-                      <span class="text-xs font-medium tracking-[0.04em] text-[#666666]">
-                        Screenshot Preview
-                      </span>
-                    </div>
-                    <div class="flex gap-2">
-                      <span class="h-1.5 w-16 rounded-full bg-[#222222]"></span>
-                      <span class="h-1.5 w-10 rounded-full bg-[#1C1C1C]"></span>
-                    </div>
-                  </div>
-                )}
+        {items.map((item) => {
+          const cardTitle = item.title ?? item.name;
+          const contents = item.contents ?? [];
+          const hasContents = contents.length > 0;
 
-                <!-- Top-Right Partner Logo Badge -->
-                <div class="absolute right-3 top-3 flex items-center justify-center rounded-lg border border-white/10 bg-[#0A0A0A]/85 px-2.5 py-1.5 backdrop-blur-sm">
-                  {item.partnerLogo ? (
+          return (
+            <li class="w-[86%] shrink-0 snap-start sm:w-[70%] md:w-[calc(50%-12px)]">
+              <article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#242424] bg-[#111111] transition-colors duration-200 hover:border-[#404040]">
+                <!-- Screenshot Frame + Top-Right Partner Logo -->
+                <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-[#202020] bg-[#161616]">
+                  {item.screenshot ? (
                     <img
-                      src={item.partnerLogo}
-                      alt={`${item.partnerName} logo`}
+                      src={item.screenshot}
+                      alt={`${cardTitle} screenshot`}
+                      width="1280"
+                      height="800"
                       loading="lazy"
-                      class="h-6 w-auto max-w-[96px] object-contain"
+                      decoding="async"
+                      class="aspect-[16/10] h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                     />
                   ) : (
-                    <span class="text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
-                      {item.partnerName}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <!-- Below Screenshot: Details & Source Link -->
-              <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                <div>
-                  <h3 class="text-base font-medium tracking-[-0.015em] text-[#FAFAFA] sm:text-lg">
-                    {item.title}
-                  </h3>
-                  {item.summary && (
-                    <p class="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
-                      {item.summary}
-                    </p>
-                  )}
-                </div>
-
-                <div class="mt-5 flex items-center justify-between border-t border-[#1F1F1F] pt-4">
-                  <a
-                    href={item.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View source for ${item.title}`}
-                    class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                  >
-                    <span>{item.sourceLabel ?? 'View source'}</span>
-                    <i
-                      data-lucide="arrow-up-right"
-                      class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
+                    <div
+                      class="flex h-full w-full flex-col justify-between p-5 select-none"
                       aria-hidden="true"
-                    ></i>
-                  </a>
+                    >
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                        <span class="h-2 w-2 rounded-full bg-[#2E2E2E]"></span>
+                      </div>
+                      <div class="mx-auto flex w-full max-w-[220px] flex-col items-center gap-2.5">
+                        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-dashed border-[#2E2E2E] text-[#666666]">
+                          <i data-lucide="image" class="h-4 w-4"></i>
+                        </span>
+                        <span class="text-xs font-medium tracking-[0.04em] text-[#666666]">
+                          Screenshot Preview
+                        </span>
+                      </div>
+                      <div class="flex gap-2">
+                        <span class="h-1.5 w-16 rounded-full bg-[#222222]"></span>
+                        <span class="h-1.5 w-10 rounded-full bg-[#1C1C1C]"></span>
+                      </div>
+                    </div>
+                  )}
+
+                  <!-- Top-Right Partner Logo Badge -->
+                  <div class="absolute right-3 top-3 flex items-center justify-center rounded-lg border border-white/10 bg-[#0A0A0A]/85 px-2.5 py-1.5 backdrop-blur-sm">
+                    {item.logo ? (
+                      <img
+                        src={item.logo}
+                        alt={`${item.name} logo`}
+                        width="200"
+                        height="200"
+                        loading="lazy"
+                        decoding="async"
+                        class="aspect-square h-6 w-6 object-contain"
+                      />
+                    ) : (
+                      <span class="text-[11px] font-medium tracking-[0.04em] text-[#D4D4D4]">
+                        {item.name}
+                      </span>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          </li>
-        ))}
+
+                <!-- Below Screenshot: Details & Content Proof Trigger -->
+                <div class="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <h3 class="text-base font-medium tracking-[-0.015em] text-[#FAFAFA] sm:text-lg">
+                      {cardTitle}
+                    </h3>
+                    {item.summary && (
+                      <p class="mt-2 text-sm leading-relaxed text-[#A3A3A3]">
+                        {item.summary}
+                      </p>
+                    )}
+                  </div>
+
+                  {(hasContents || item.sourceUrl) && (
+                    <div class="mt-5 flex items-center justify-between border-t border-[#1F1F1F] pt-4">
+                      {hasContents ? (
+                        <button
+                          type="button"
+                          data-partner-trigger
+                          data-name={item.name}
+                          data-summary={item.summary ?? ''}
+                          data-logo={item.logo ?? ''}
+                          data-project-url={item.projectUrl ?? ''}
+                          data-contents={JSON.stringify(contents)}
+                          aria-label={`View content list for ${item.name}`}
+                          class="group/link inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                          <span>{item.sourceLabel ?? 'View content'}</span>
+                          <i
+                            data-lucide="arrow-up-right"
+                            class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
+                            aria-hidden="true"
+                          ></i>
+                        </button>
+                      ) : (
+                        <a
+                          href={item.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View source for ${cardTitle}`}
+                          class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        >
+                          <span>{item.sourceLabel ?? 'View source'}</span>
+                          <i
+                            data-lucide="arrow-up-right"
+                            class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </article>
+            </li>
+          );
+        })}
       </ul>
 
       <!-- Minimal Scroll Progress Bar -->
@@ -168,12 +213,123 @@ const { id, heading, subtitle, items } = Astro.props;
       </div>
     </div>
   </div>
+
+  <!-- Content Proof List Dialog -->
+  <dialog
+    data-partner-dialog
+    aria-labelledby={dialogTitleId}
+    class="m-auto w-[calc(100%-2rem)] max-w-xl overflow-hidden overscroll-none rounded-2xl border border-[#262626] bg-[#111111] p-0 text-[#FAFAFA] shadow-2xl backdrop:bg-black/75 backdrop:backdrop-blur-sm"
+  >
+    <div class="no-scrollbar max-h-[85dvh] overflow-y-auto overscroll-contain p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex min-w-0 items-center gap-4">
+          <img
+            data-partner-dialog-logo
+            alt=""
+            width="200"
+            height="200"
+            decoding="async"
+            class="hidden aspect-square h-12 w-12 shrink-0 rounded-xl border border-[#242424] bg-[#161616] object-contain p-1.5"
+          />
+          <div class="min-w-0">
+            <h3
+              id={dialogTitleId}
+              data-partner-dialog-name
+              class="text-lg font-semibold leading-tight tracking-[-0.025em] text-[#FAFAFA] sm:text-xl"
+            >
+              Partner details
+            </h3>
+            <p
+              data-partner-dialog-summary
+              class="mt-1 hidden text-sm leading-relaxed text-[#A3A3A3]"
+            ></p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          data-partner-dialog-close
+          aria-label="Close content list"
+          class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#262626] bg-[#171717] text-[#A3A3A3] transition-colors duration-200 hover:border-[#525252] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div data-partner-dialog-body class="mt-5 border-t border-[#222222] pt-5">
+        <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A8A8A]">
+          Content &amp; Proof
+        </p>
+        <ul data-partner-dialog-list class="mt-3 space-y-2.5"></ul>
+        <p
+          data-partner-dialog-empty
+          class="mt-3 hidden text-sm text-[#8A8A8A]"
+        >
+          No content links added yet.
+        </p>
+      </div>
+
+      <div
+        data-partner-dialog-project-wrap
+        class="mt-5 hidden border-t border-[#202020] pt-4"
+      >
+        <a
+          data-partner-dialog-project-link
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          <span>Visit project</span>
+          <i
+            data-lucide="arrow-up-right"
+            class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+            aria-hidden="true"
+          ></i>
+        </a>
+      </div>
+    </div>
+  </dialog>
 </section>
 
 <script>
-  const sliders = document.querySelectorAll('[data-partnership-slider]');
+  import { lockPageScroll, unlockPageScroll } from '../scripts/scrollLock';
 
-  sliders.forEach((wrapper) => {
+  interface ParsedContentItem {
+    title: string;
+    url: string;
+    type?: string;
+    date?: string;
+  }
+
+  const isSafeHref = (value: string): boolean =>
+    value.startsWith('https://') ||
+    value.startsWith('http://') ||
+    value.startsWith('/');
+
+  const createExternalArrowSvg = (): SVGSVGElement => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute(
+      'class',
+      'h-4 w-4 shrink-0 text-[#8A8A8A] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white'
+    );
+
+    const p1 = document.createElementNS(ns, 'path');
+    p1.setAttribute('d', 'M7 7h10v10');
+    const p2 = document.createElementNS(ns, 'path');
+    p2.setAttribute('d', 'M7 17 17 7');
+    svg.append(p1, p2);
+    return svg;
+  };
+
+  document.querySelectorAll('[data-partnership-slider]').forEach((wrapper) => {
     const section = wrapper.closest('section');
     const track = wrapper.querySelector('[data-slider-track]') as HTMLElement | null;
     const prevBtn = section?.querySelector('[data-slider-prev]') as HTMLButtonElement | null;
@@ -229,5 +385,151 @@ const { id, heading, subtitle, items } = Astro.props;
     track.addEventListener('scroll', syncUI, { passive: true });
     window.addEventListener('resize', syncUI, { passive: true });
     syncUI();
+  });
+
+  document.querySelectorAll('section').forEach((section) => {
+    const dialog = section.querySelector(
+      '[data-partner-dialog]'
+    ) as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    const triggers = section.querySelectorAll('[data-partner-trigger]');
+    const closeBtn = dialog.querySelector('[data-partner-dialog-close]');
+    const logoEl = dialog.querySelector(
+      '[data-partner-dialog-logo]'
+    ) as HTMLImageElement | null;
+    const nameEl = dialog.querySelector('[data-partner-dialog-name]');
+    const summaryEl = dialog.querySelector('[data-partner-dialog-summary]');
+    const listEl = dialog.querySelector('[data-partner-dialog-list]');
+    const emptyEl = dialog.querySelector('[data-partner-dialog-empty]');
+    const projectWrap = dialog.querySelector(
+      '[data-partner-dialog-project-wrap]'
+    );
+    const projectLink = dialog.querySelector(
+      '[data-partner-dialog-project-link]'
+    ) as HTMLAnchorElement | null;
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        const el = trigger as HTMLElement;
+        const name = el.dataset.name || '';
+        const summary = el.dataset.summary || '';
+        const logo = el.dataset.logo || '';
+        const projectUrl = el.dataset.projectUrl || '';
+        const contentsRaw = el.dataset.contents || '';
+
+        let contents: ParsedContentItem[] = [];
+        if (contentsRaw) {
+          try {
+            const parsed = JSON.parse(contentsRaw);
+            if (Array.isArray(parsed)) {
+              contents = parsed.filter(
+                (entry): entry is ParsedContentItem =>
+                  typeof entry === 'object' &&
+                  entry !== null &&
+                  typeof entry.title === 'string' &&
+                  typeof entry.url === 'string' &&
+                  isSafeHref(entry.url)
+              );
+            }
+          } catch {
+            contents = [];
+          }
+        }
+
+        contents.sort((a, b) => {
+          const ta = a.date ? Date.parse(a.date) : NaN;
+          const tb = b.date ? Date.parse(b.date) : NaN;
+          if (Number.isNaN(ta) && Number.isNaN(tb)) return 0;
+          if (Number.isNaN(ta)) return 1;
+          if (Number.isNaN(tb)) return -1;
+          return tb - ta;
+        });
+
+        if (nameEl) {
+          nameEl.textContent = name;
+        }
+
+        if (logoEl) {
+          if (logo) {
+            logoEl.src = logo;
+            logoEl.alt = `${name} logo`;
+            logoEl.classList.remove('hidden');
+          } else {
+            logoEl.removeAttribute('src');
+            logoEl.alt = '';
+            logoEl.classList.add('hidden');
+          }
+        }
+
+        if (summaryEl) {
+          summaryEl.textContent = summary;
+          summaryEl.classList.toggle('hidden', !summary);
+        }
+
+        if (listEl) {
+          listEl.replaceChildren();
+          contents.forEach((item) => {
+            const li = document.createElement('li');
+            const anchor = document.createElement('a');
+            anchor.href = item.url;
+            anchor.target = '_blank';
+            anchor.rel = 'noopener noreferrer';
+            anchor.className =
+              'group flex items-center justify-between gap-4 rounded-xl border border-[#222222] bg-[#161616] px-4 py-3 transition-colors duration-200 hover:border-[#404040] hover:bg-[#1A1A1A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+
+            const left = document.createElement('div');
+            left.className = 'min-w-0';
+
+            const titleEl = document.createElement('p');
+            titleEl.className =
+              'text-sm font-medium leading-snug text-[#FAFAFA] transition-colors duration-200 group-hover:text-white';
+            titleEl.textContent = item.title;
+            left.appendChild(titleEl);
+
+            const metaParts = [item.type, item.date].filter(
+              (part): part is string => Boolean(part)
+            );
+            if (metaParts.length > 0) {
+              const metaEl = document.createElement('p');
+              metaEl.className = 'mt-1 text-xs text-[#999999]';
+              metaEl.textContent = metaParts.join(' · ');
+              left.appendChild(metaEl);
+            }
+
+            anchor.append(left, createExternalArrowSvg());
+            li.appendChild(anchor);
+            listEl.appendChild(li);
+          });
+
+          listEl.classList.toggle('hidden', contents.length === 0);
+        }
+
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', contents.length > 0);
+        }
+
+        if (projectWrap && projectLink) {
+          if (projectUrl && isSafeHref(projectUrl)) {
+            projectLink.href = projectUrl;
+            projectWrap.classList.remove('hidden');
+          } else {
+            projectLink.removeAttribute('href');
+            projectWrap.classList.add('hidden');
+          }
+        }
+
+        lockPageScroll();
+        dialog.showModal();
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', unlockPageScroll);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
+    });
   });
 </script>

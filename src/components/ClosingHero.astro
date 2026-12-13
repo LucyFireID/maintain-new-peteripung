@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
 const portfolioLinks = [
   { label: 'Home', href: '#hero-section' },
   { label: 'Experience', href: '#companies-heading' },
-  { label: 'Partnerships', href: '#partnerships-heading' },
+  { label: 'Projects', href: '#partnerships-heading' },
   { label: 'Services', href: '#services-heading' },
   { label: 'Communities', href: '#communities-heading' },
   { label: 'Back to top', href: '#hero-section' },
@@ -52,7 +52,10 @@ const customIconPaths: Record<string, string[]> = {
     <img
       src="/art/earth-strata.webp"
       alt=""
+      width="1344"
+      height="756"
       loading="lazy"
+      decoding="async"
       class="h-full w-full object-cover object-bottom opacity-[0.26] mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_24%,black_90%,rgba(0,0,0,0.55)_100%)]"
     />
     <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/75 via-[#0A0A0A]/35 to-transparent"></div>
@@ -167,7 +170,16 @@ const customIconPaths: Record<string, string[]> = {
 
   <!-- Bottom Copyright Anchor -->
   <div class="relative z-10 mx-auto flex w-full max-w-5xl items-center justify-between border-t border-[#1C1C1C] pt-6 text-xs text-[#737373]">
-    <p>&copy; {year} Peter Ipung</p>
+    <p>&copy; <span data-copyright-year>{year}</span> Peter Ipung</p>
     <p>Web3 and AI Agent Enthusiast</p>
   </div>
 </section>
+
+<script>
+  const currentYear = String(new Date().getFullYear());
+  document.querySelectorAll('[data-copyright-year]').forEach((el) => {
+    if (el.textContent !== currentYear) {
+      el.textContent = currentYear;
+    }
+  });
+</script>

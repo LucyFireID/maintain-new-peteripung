@@ -163,35 +163,97 @@ const companies: LogoItem[] = [
   },
 ];
 
-// External project partnerships (add screenshots in public/partnerships/ and partner logos in public/logos/)
+// External project partnerships (add 1:1 logos in public/partnerships/ and link each content item)
 const partnerships: PartnershipItem[] = [
   {
-    title: 'Partnership Project 01',
-    partnerName: 'Partner 01',
-    summary: 'Ecosystem collaboration, community activation, and campaign growth.',
-    sourceLabel: 'View source',
-    sourceUrl: 'https://example.com',
+    name: 'Arbitrum',
+    logo: '/partnerships/arbitrum.png',
+    contents: [
+      {
+        title: 'Layer 2 Is Not a New Blockchain',
+        type: 'X',
+        date: 'Aug 7, 2026',
+        url: 'https://x.com/peteripung/status/2085570557668680038',
+      },
+      {
+        title: 'ORBT Protocol Expansion to Base & Arbitrum',
+        type: 'X',
+        date: 'Oct 10, 2025',
+        url: 'https://x.com/peteripung/status/1976639846728040723',
+      },
+      {
+        title: '$ARB Is Actually a Film Production',
+        type: 'X',
+        date: 'Oct 8, 2025',
+        url: 'https://x.com/peteripung/status/1975799429732188486',
+      },
+    ],
   },
   {
-    title: 'Partnership Project 02',
-    partnerName: 'Partner 02',
-    summary: 'Co-marketing initiative and cross-community engagement.',
-    sourceLabel: 'View source',
-    sourceUrl: 'https://example.com',
+    name: 'Bitget',
+    logo: '/partnerships/bitget.png',
+    contents: [
+      {
+        title: 'Urgent Hiring: Business Development at Bitget',
+        type: 'X',
+        date: 'Nov 17, 2026',
+        url: 'https://x.com/peteripung/status/2122690367397175595',
+      },
+      {
+        title: 'Bitget PR Keeps Sharing Regular Updates',
+        type: 'X',
+        date: 'Sep 30, 2026',
+        url: 'https://x.com/peteripung/status/2105136924877025582',
+      },
+      {
+        title: 'BGB Builder in RedSoul Semarang',
+        type: 'X',
+        date: 'Sep 11, 2026',
+        url: 'https://x.com/peteripung/status/2098384005762572484',
+      },
+      {
+        title: 'Bitget Builder Semarang',
+        type: 'X',
+        date: 'Dec 27, 2025',
+        url: 'https://x.com/peteripung/status/2004855456775512220',
+      },
+    ],
   },
   {
-    title: 'Partnership Project 03',
-    partnerName: 'Partner 03',
-    summary: 'Strategic integration support and Web3 launch campaign.',
-    sourceLabel: 'View source',
-    sourceUrl: 'https://example.com',
+    name: 'CST Token',
+    logo: '/partnerships/cst-token.png',
+    contents: [
+      {
+        title: 'Shared @csttoken X Spaces',
+        type: 'X',
+        date: 'Dec 11, 2026',
+        url: 'https://x.com/peteripung/status/2131375998663037296',
+      },
+      {
+        title: 'Kahoot Win Streak Reward from @csttoken',
+        type: 'X',
+        date: 'Nov 18, 2026',
+        url: 'https://x.com/peteripung/status/2123085169662066743',
+      },
+    ],
   },
   {
-    title: 'Partnership Project 04',
-    partnerName: 'Partner 04',
-    summary: 'AI-powered community tooling and partner growth sprint.',
-    sourceLabel: 'View source',
-    sourceUrl: 'https://example.com',
+    name: 'Defi App',
+    logo: '/partnerships/defi-app.png',
+    contents: [
+      {
+        title: 'Why @defiapp Could Be the Game Changer',
+        type: 'X',
+        date: 'Sep 19, 2025',
+        url: 'https://x.com/peteripung/status/1969020130786152657',
+      },
+      {
+        title: '$HOME Staking Upgrade by @defiapp',
+        type: 'X',
+        date: 'Sep 18, 2025',
+        url: 'https://x.com/peteripung/status/1968701216050889144',
+      },
+    ],
   },
 ];
 
@@ -351,6 +413,9 @@ const communities: LogoItem[] = [
         <img
           src="/art/space-cosmos.webp"
           alt=""
+          width="1344"
+          height="756"
+          decoding="async"
           fetchpriority="high"
           class="h-full w-full object-cover object-center opacity-[0.28] mix-blend-screen [mask-image:linear-gradient(to_bottom,black_65%,transparent_100%)]"
         />
@@ -448,16 +513,22 @@ const communities: LogoItem[] = [
           <img
             src="/art/rocket-ascent.webp"
             alt=""
+            width="1344"
+            height="756"
             loading="lazy"
-            class="absolute inset-x-0 top-0 h-auto w-full mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_74%,transparent_98%)]"
+            decoding="async"
+            class="aspect-video absolute inset-x-0 top-0 h-[101.25vw] w-full object-cover mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_8%,black_74%,transparent_98%)] sm:h-[81vw] lg:h-[69.75vw] 2xl:h-[63vw]"
           />
 
           <!-- Bottom: Ground Liftoff Plume & Clouds -->
           <img
             src="/art/liftoff-smoke.webp"
             alt=""
+            width="1344"
+            height="756"
             loading="lazy"
-            class="absolute inset-x-0 bottom-0 h-auto w-full mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_88%,transparent_100%)]"
+            decoding="async"
+            class="aspect-video absolute inset-x-0 bottom-0 h-[101.25vw] w-full object-cover mix-blend-screen [mask-image:linear-gradient(to_bottom,transparent_0%,black_22%,black_88%,transparent_100%)] sm:h-[81vw] lg:h-[69.75vw] 2xl:h-[63vw]"
           />
         </div>
 
@@ -475,8 +546,8 @@ const communities: LogoItem[] = [
 
       <PartnershipSection
         id="partnerships-heading"
-        heading="Projects I've partnered with."
-        subtitle="Collaborations and partnerships outside my main roles"
+        heading="Projects I promote."
+        subtitle="Active shilling across paid campaigns, gifted merch, and unpaid conviction"
         items={partnerships}
       />
 

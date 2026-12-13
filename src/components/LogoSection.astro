@@ -93,8 +93,11 @@ const dialogTitleId = `${id}-dialog-title`;
                 <img
                   src={item.logo}
                   alt={`${item.name} logo`}
+                  width="200"
+                  height="80"
                   loading="lazy"
-                  class="h-[55px] w-auto max-w-full object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20"
+                  decoding="async"
+                  class="aspect-[5/2] h-[55px] w-[137.5px] max-w-full object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20 sm:w-[200px]"
                 />
               ) : (
                 <span class="flex h-full w-full max-w-[140px] items-center justify-center rounded-xl border border-dashed border-[#242424] text-xs font-medium tracking-[0.04em] text-[#525252] transition-colors duration-200 group-hover:border-[#404040] group-hover:text-[#8C8C8C] sm:max-w-[200px]">
@@ -126,9 +129,11 @@ const dialogTitleId = `${id}-dialog-title`;
           <div class="flex h-12 items-center sm:h-14">
             <img
               data-dialog-logo
-              src=""
               alt=""
-              class="hidden h-10 w-auto max-w-[160px] object-contain sm:h-12"
+              width="200"
+              height="80"
+              decoding="async"
+              class="hidden aspect-[5/2] h-10 w-[100px] max-w-[160px] object-contain sm:h-12 sm:w-[120px]"
             />
           </div>
           <button
@@ -147,7 +152,7 @@ const dialogTitleId = `${id}-dialog-title`;
               id={dialogTitleId}
               data-dialog-name
               class="text-lg font-semibold leading-tight tracking-[-0.025em] text-[#FAFAFA] sm:col-start-1 sm:row-start-1 sm:text-[1.375rem]"
-            ></h3>
+            >Company details</h3>
 
             <p
               data-dialog-role
@@ -185,7 +190,6 @@ const dialogTitleId = `${id}-dialog-title`;
           <div data-dialog-link-wrap class="mt-5 hidden border-t border-[#202020] pt-4">
             <a
               data-dialog-link
-              href="#"
               target="_blank"
               rel="noopener noreferrer"
               class="group inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -205,46 +209,7 @@ const dialogTitleId = `${id}-dialog-title`;
 </section>
 
 <script>
-  let scrollLocked = false;
-  let savedHtmlOverflow = '';
-  let savedHtmlOverscroll = '';
-  let savedBodyOverflow = '';
-  let savedBodyPaddingRight = '';
-  let savedHeaderRight = '';
-
-  const lockPageScroll = () => {
-    if (scrollLocked) return;
-    const scrollbarWidth =
-      window.innerWidth - document.documentElement.clientWidth;
-    const header = document.querySelector('header.fixed') as HTMLElement | null;
-
-    savedHtmlOverflow = document.documentElement.style.overflow;
-    savedHtmlOverscroll = document.documentElement.style.overscrollBehavior;
-    savedBodyOverflow = document.body.style.overflow;
-    savedBodyPaddingRight = document.body.style.paddingRight;
-    savedHeaderRight = header ? header.style.right : '';
-
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-      if (header) header.style.right = `${scrollbarWidth}px`;
-    }
-    document.documentElement.style.overflow = 'hidden';
-    document.documentElement.style.overscrollBehavior = 'none';
-    document.body.style.overflow = 'hidden';
-    scrollLocked = true;
-  };
-
-  const unlockPageScroll = () => {
-    if (!scrollLocked) return;
-    const header = document.querySelector('header.fixed') as HTMLElement | null;
-
-    document.documentElement.style.overflow = savedHtmlOverflow;
-    document.documentElement.style.overscrollBehavior = savedHtmlOverscroll;
-    document.body.style.overflow = savedBodyOverflow;
-    document.body.style.paddingRight = savedBodyPaddingRight;
-    if (header) header.style.right = savedHeaderRight;
-    scrollLocked = false;
-  };
+  import { lockPageScroll, unlockPageScroll } from '../scripts/scrollLock';
 
   const sections = document.querySelectorAll('section');
 
@@ -300,6 +265,8 @@ const dialogTitleId = `${id}-dialog-title`;
             logoEl.alt = `${name} logo`;
             logoEl.classList.remove('hidden');
           } else {
+            logoEl.removeAttribute('src');
+            logoEl.alt = '';
             logoEl.classList.add('hidden');
           }
         }
@@ -357,6 +324,7 @@ const dialogTitleId = `${id}-dialog-title`;
             linkEl.href = href;
             linkWrap.classList.remove('hidden');
           } else {
+            linkEl.removeAttribute('href');
             linkWrap.classList.add('hidden');
           }
         }

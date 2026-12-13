@@ -415,10 +415,14 @@ export function initCosmosJourney(canvas: HTMLCanvasElement): void {
   syncCanvas();
   start();
 
-  window.addEventListener('resize', () => {
-    syncCanvas();
-    if (prefersReducedMotion) drawFrame(0);
-  });
+  window.addEventListener(
+    'resize',
+    () => {
+      syncCanvas();
+      if (prefersReducedMotion) drawFrame(0);
+    },
+    { passive: true }
+  );
 
   window.addEventListener(
     'scroll',
@@ -428,11 +432,15 @@ export function initCosmosJourney(canvas: HTMLCanvasElement): void {
     { passive: true }
   );
 
-  window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX;
-    mouse.y = e.clientY;
-    mouse.active = true;
-  });
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    },
+    { passive: true }
+  );
 
   document.addEventListener('mouseleave', () => {
     mouse.active = false;

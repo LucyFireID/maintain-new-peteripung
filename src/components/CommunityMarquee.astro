@@ -76,8 +76,11 @@ const copies = items.length < 5 ? [0, 1, 2, 3] : [0, 1];
                           <img
                             src={community.logo}
                             alt={dupIndex === 0 ? `${community.name} logo` : ''}
+                            width="200"
+                            height="80"
                             loading="lazy"
-                            class="h-[55px] w-auto max-w-[160px] object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20 sm:max-w-[200px]"
+                            decoding="async"
+                            class="aspect-[5/2] h-[55px] w-[137.5px] object-contain grayscale opacity-75 transition-all duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100 sm:h-20 sm:w-[200px]"
                           />
                         ) : (
                           <span class="flex h-full w-[140px] items-center justify-center rounded-xl border border-dashed border-[#242424] text-xs font-medium tracking-[0.04em] text-[#525252] transition-colors duration-200 group-hover:border-[#404040] group-hover:text-[#8C8C8C] sm:w-[200px]">
