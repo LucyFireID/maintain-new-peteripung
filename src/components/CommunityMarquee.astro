@@ -15,8 +15,8 @@ const rows = [
   { direction: 'marquee-right', data: [...items].reverse() },
 ] as const;
 
-// Repeat small logo sets so each half of the -50% loop exceeds container width
-const copies = items.length < 6 ? [0, 1, 2, 3] : [0, 1];
+// Repeat small logo sets (<5) so each half of the -50% loop exceeds container width
+const copies = items.length < 5 ? [0, 1, 2, 3] : [0, 1];
 ---
 
 <section
