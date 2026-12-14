@@ -180,10 +180,10 @@ const dialogTitleId = `${id}-dialog-title`;
                           href={item.sourceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`View source for ${cardTitle}`}
+                          aria-label={`${item.sourceLabel ?? 'View content'} for ${cardTitle}`}
                           class="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#E5E5E5] transition-colors duration-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
-                          <span>{item.sourceLabel ?? 'View source'}</span>
+                          <span>{item.sourceLabel ?? 'View content'}</span>
                           <i
                             data-lucide="arrow-up-right"
                             class="h-4 w-4 text-[#A3A3A3] transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-white"
